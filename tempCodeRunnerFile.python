@@ -1,0 +1,72 @@
+from PIL import Image, ImageFilter
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Membuka gambar
+gambar = Image.open("No. 4 - Bird.jpg")
+
+# Menampilkan ukuran citra
+print("=== INFORMASI CITRA ===")
+print("Lebar gambar  :", gambar.width, "piksel")
+print("Tinggi gambar :", gambar.height, "piksel")
+print("Ukuran citra  :", gambar.size)
+
+# Mengubah gambar menjadi array
+matriks_citra = np.array(gambar)
+
+# Mengambil channel merah
+channel_merah = matriks_citra[:, :, 0]
+
+# Menampilkan matriks channel merah
+print("\n=== MATRIKS CITRA CHANNEL MERAH ===")
+print(channel_merah)
+
+# Mengubah gambar menjadi grayscale
+gambar_grayscale = gambar.convert("L")
+gambar_grayscale.save("hasil_grayscale.jpg")
+
+print("\n=== CITRA GRAYSCALE ===")
+print("Citra grayscale berhasil dibuat.")
+print("File tersimpan: hasil_grayscale.jpg")
+
+# Menerapkan filter GaussianBlur
+gambar_blur = gambar.filter(ImageFilter.GaussianBlur(radius=5))
+gambar_blur.save("hasil_gaussianblur.jpg")
+
+print("\n=== CITRA FILTER GAUSSIANBLUR ===")
+print("Filter GaussianBlur berhasil diterapkan.")
+print("File tersimpan: hasil_gaussianblur.jpg")
+
+# Mengambil channel biru
+channel_biru = matriks_citra[:, :, 2]
+
+# ===== Figure 1: Citra Channel Merah =====
+plt.figure(figsize=(8, 5))
+plt.imshow(channel_merah, cmap="Reds", vmin=0, vmax=255)
+plt.title("Citra Channel Merah")
+plt.colorbar(label="Intensitas Piksel Merah")
+plt.axis("off")
+plt.savefig("hasil_channel_merah.png", dpi=150, bbox_inches="tight")
+
+# ===== Figure 2: Hasil Grayscale =====
+plt.figure(figsize=(8, 5))
+plt.imshow(gambar_grayscale, cmap="gray")
+plt.title("Citra Grayscale")
+plt.axis("off")
+
+# ===== Figure 3: Hasil Gaussian Blur =====
+plt.figure(figsize=(8, 5))
+plt.imshow(gambar_blur)
+plt.title("Citra Filter GaussianBlur")
+plt.axis("off")
+
+# ===== Figure 4: Histogram Citra Biru =====
+plt.figure(figsize=(8, 5))
+plt.hist(channel_biru.ravel(), bins=256, range=(0, 256))
+plt.title("Histogram Citra Biru")
+plt.xlabel("Intensitas Piksel Biru")
+plt.ylabel("Frekuensi")
+plt.xlim(0, 255)
+
+# Menampilkan semua figure (4 jendela terpisah)
+plt.show()
